@@ -11,5 +11,5 @@ commonLabels:
   version: "1.0"
 
 images:
-  - name: py-request
+  - name: thomasnesset/py-request:latest
     newTag: latest
