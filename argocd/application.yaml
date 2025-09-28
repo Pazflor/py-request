@@ -1,0 +1,20 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: py-request-app
+  namespace: argocd  # ArgoCD namespace
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/Pazflor/py-request.git  # Your Git repository
+    targetRevision: HEAD
+    path: k8s  # Path to Kubernetes manifests
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: default  # Target namespace for your app
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+    - CreateNamespace=true

@@ -1,0 +1,40 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: py-request-app
+  labels:
+    app: py-request
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: py-request
+  template:
+    metadata:
+      labels:
+        app: py-request
+    spec:
+      containers:
+      - name: py-request
+        image: py-request:latest  # You'll need to build and push this to a registry
+        ports:
+        - containerPort: 8080
+        resources:
+          requests:
+            memory: "128Mi"
+            cpu: "100m"
+          limits:
+            memory: "256Mi"
+            cpu: "200m"
+        livenessProbe:
+          httpGet:
+            path: /
+            port: 8080
+          initialDelaySeconds: 30
+          periodSeconds: 10
+        readinessProbe:
+          httpGet:
+            path: /
+            port: 8080
+          initialDelaySeconds: 5
+          periodSeconds: 5
